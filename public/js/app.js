@@ -120,7 +120,11 @@ document.getElementById('btn-logout').addEventListener('click', () => {
 
 function startStatusPolling() {
   fetchMyStatus();
-  statusInterval = setInterval(fetchMyStatus, 8000);
+  fetchLiveQueue();
+  statusInterval = setInterval(() => {
+    fetchMyStatus();
+    fetchLiveQueue();
+  }, 8000);
 }
 
 async function fetchMyStatus() {
@@ -240,11 +244,47 @@ async function addToQueue(video, btn) {
     showAlert('app-alert', data.message, 'success');
     btn.textContent = '✓ Pedido';
     fetchMyStatus();
+    fetchLiveQueue();
   } catch {
     btn.disabled = false;
     btn.textContent = '+ Pedir';
     showAlert('app-alert', 'Erro ao adicionar. Tente novamente.');
   }
+}
+
+// ── Fila ao vivo ──────────────────────────────────────────────────────────────
+
+async function fetchLiveQueue() {
+  try {
+    const res = await fetch(`${API}/api/queue/list`);
+    const items = await res.json();
+    renderLiveQueue(items);
+  } catch { /* silencioso */ }
+}
+
+function renderLiveQueue(items) {
+  const section = document.getElementById('live-queue-section');
+  const list    = document.getElementById('live-queue-list');
+
+  if (!items || items.length === 0) {
+    section.style.display = 'none';
+    return;
+  }
+
+  section.style.display = '';
+  list.innerHTML = items.map((item) => {
+    const isPlaying = item.status === 'playing';
+    const thumb = item.thumbnail || '';
+    return `
+      <div class="lq-item${isPlaying ? ' lq-playing' : ''}">
+        <img src="${thumb}" alt="" loading="lazy" />
+        <div class="lq-meta">
+          <div class="lq-title">${item.title}</div>
+          <div class="lq-sub">${item.username} · ${item.duration_label}</div>
+        </div>
+        ${isPlaying ? '<span class="lq-badge">▶ Tocando</span>' : '<span class="lq-pos">Na fila</span>'}
+      </div>`;
+  }).join('');
 }
 
 // ── Start ─────────────────────────────────────────────────────────────────────
