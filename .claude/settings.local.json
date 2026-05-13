@@ -1,0 +1,31 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm init *)",
+      "Bash(npm install *)",
+      "Bash(npm audit *)",
+      "Bash(node src/server.js)",
+      "Bash(curl -s http://localhost:3000/api/queue/list)",
+      "Bash(python3 -c \"import sys,json; p=json.load\\(sys.stdin\\); print\\('main:', p.get\\('main'\\)\\); print\\('exports:', p.get\\('exports'\\)\\)\")",
+      "Bash(node -e \"const yts = require\\('./node_modules/yt-search/dist/yt-search.min.js'\\); yts\\('metallica'\\).then\\(r => console.log\\(r.videos[0].title\\)\\).catch\\(console.error\\)\")",
+      "Bash(npm uninstall *)",
+      "Bash(node -e \"const ytsr = require\\('ytsr'\\); ytsr\\('metallica', {limit: 3}\\).then\\(r => console.log\\(r.items[0]?.title\\)\\).catch\\(console.error\\)\")",
+      "Bash(curl -s -X POST http://localhost:3000/api/auth/register -H \"Content-Type: application/json\" -d '{\"name\":\"Teste\",\"username\":\"aluno1\",\"password\":\"1234\"}')",
+      "Bash(kill %1)",
+      "Bash(Remove-Item \"C:\\\\Users\\\\João Pirani\\\\Documents\\\\Acad-music\\\\jukebox.db\" -ErrorAction SilentlyContinue)",
+      "Bash(pkill -f \"node src/server.js\")",
+      "Bash(node -e ' *)",
+      "Bash(netstat -tlnp)",
+      "Bash(curl -s http://localhost:3000/test)",
+      "Bash(pkill -f \"node -e\")",
+      "Bash(python3 -c ' *)",
+      "Bash(curl -s http://localhost:3001/dbg)",
+      "Bash(fuser -k 3000/tcp)",
+      "Bash(fuser 3000/tcp)",
+      "Bash(curl -si http://localhost:3002/)",
+      "Bash(curl -si http://localhost:3001/)",
+      "Bash(curl -si http://localhost:3003/)",
+      "Bash(npm ls *)"
+    ]
+  }
+}
